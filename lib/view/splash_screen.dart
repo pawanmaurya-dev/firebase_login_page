@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:login_page/preferences_helper.dart';
 import 'package:login_page/view/bottom_bar_page.dart';
-import 'package:login_page/view/login_page.dart';
 import 'package:login_page/view/sign_up_page.dart';
 
 class SplashScreen extends StatefulWidget {
