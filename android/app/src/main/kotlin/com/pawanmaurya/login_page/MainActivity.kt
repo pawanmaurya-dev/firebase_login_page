@@ -1,4 +1,4 @@
-package com.example.login_page
+package com.pawanmaurya.loginpage
 
 import io.flutter.embedding.android.FlutterFragmentActivity
 
