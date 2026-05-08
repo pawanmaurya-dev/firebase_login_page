@@ -7,6 +7,8 @@ import 'package:login_page/preferences_helper.dart';
 import 'package:login_page/view/bottom_bar_page.dart';
 import 'package:login_page/widgets/common_snackbar.dart';
 
+import '../firebase_messaging_service.dart';
+
 final loginPageController = ChangeNotifierProvider(
   (ref) => LoginPageController(),
 );
@@ -59,8 +61,9 @@ class LoginPageController extends ChangeNotifier {
           try {
             await _auth
                 .signInWithEmailAndPassword(email: name, password: password)
-                .then((value) {
+                .then((value) async {
                   log('dkndkln$value');
+                  await FirebaseMessagingService.instance.saveToken();
                   if (!context.mounted) return;
                   CommonSnackBar.show(
                     context,
@@ -78,7 +81,7 @@ class LoginPageController extends ChangeNotifier {
                   );
                 });
             await PreferencesHelper.setLogin('userLogin');
-          }on FirebaseAuthException catch (e) {
+          } on FirebaseAuthException catch (e) {
             log('hjgh : ${e.code}');
             String message = '';
             switch (e.code) {
@@ -103,7 +106,8 @@ class LoginPageController extends ChangeNotifier {
               text: message,
               backGroundColor: Colors.red,
               durationSeconds: 2,
-            );} catch (e) {
+            );
+          } catch (e) {
             log('askjcbskjc${e.toString()}');
             if (!context.mounted) return;
             CommonSnackBar.show(

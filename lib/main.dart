@@ -4,10 +4,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:login_page/view/splash_screen.dart';
 
+import 'firebase_messaging_service.dart';
+
 Future<void> main() async {
 
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
+  await FirebaseMessagingService.instance.initialize();
   runApp(ProviderScope(child: MyApp()));
 }
 

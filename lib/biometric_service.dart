@@ -18,7 +18,7 @@ class BiometricService {
       final result = await _auth.authenticate(
         localizedReason: 'Authenticate to continue',
         options: const AuthenticationOptions(
-          biometricOnly: false, // 🔥 CRITICAL FIX
+          biometricOnly: false,
           stickyAuth: true,
           useErrorDialogs: true,
         ),
